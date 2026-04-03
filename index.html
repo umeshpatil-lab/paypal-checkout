@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <main class="page">
+
+    <!-- LEFT PANEL -->
+    <section class="panel panel--left">
+      <div class="brand">
+        <span class="brand__dot"></span>
+        <span class="brand__name">YourBrand</span>
+      </div>
+
+      <div class="product">
+        <div class="product__badge">One-time purchase</div>
+        <h1 class="product__title">Premium Access</h1>
+        <p class="product__desc">Unlock everything — lifetime access, priority support, and all future updates included.</p>
+
+        <ul class="features">
+          <li class="features__item">
+            <span class="features__icon">✦</span>
+            Lifetime access to all content
+          </li>
+          <li class="features__item">
+            <span class="features__icon">✦</span>
+            Priority email support
+          </li>
+          <li class="features__item">
+            <span class="features__icon">✦</span>
+            All future updates, free
+          </li>
+          <li class="features__item">
+            <span class="features__icon">✦</span>
+            Instant access after payment
+          </li>
+        </ul>
+      </div>
+
+      <div class="trust">
+        <span class="trust__item">🔒 Secure checkout</span>
+        <span class="trust__item">↩ 30-day refund</span>
+        <span class="trust__item">⚡ Instant delivery</span>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL -->
+    <section class="panel panel--right">
+      <div class="checkout">
+        <div class="checkout__header">
+          <p class="checkout__label">Order summary</p>
+          <div class="checkout__line">
+            <span>Premium Access</span>
+            <span>$97.00</span>
+          </div>
+          <div class="checkout__line checkout__line--total">
+            <span>Total</span>
+            <span class="checkout__total">$97.00</span>
+          </div>
+        </div>
+
+        <div class="checkout__divider"></div>
+
+        <div class="checkout__body">
+          <p class="checkout__pay-label">Pay securely with</p>
+
+          <!-- PayPal Button Container -->
+          <div id="paypal-button-container"></div>
+
+          <!-- Status messages -->
+          <div id="paypal-status" class="status" aria-live="polite"></div>
+        </div>
+
+        <p class="checkout__footer">
+          Payments are processed securely by PayPal.<br/>
+          Your financial details are never shared with us.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!--
+    LIVE PayPal JS SDK
+    Replace YOUR_LIVE_CLIENT_ID with your actual PayPal Business REST App client-id.
+    The client-id itself determines live vs sandbox — no extra env param needed.
+    Get it from: https://developer.paypal.com/dashboard/ → Apps & Credentials → LIVE tab
+  -->
+  <script src="https://www.paypal.com/sdk/js?client-id=YOUR_LIVE_CLIENT_ID&currency=USD"></script>
+  <script src="js/paypal.js"></script>
+
+</body>
+</html>

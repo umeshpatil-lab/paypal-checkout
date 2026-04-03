@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment Successful</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8d49a;
+      --panel: #1a1814;
+      --panel-2: #242018;
+      --muted: rgba(255,255,255,0.4);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--panel);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      padding: 24px;
+    }
+    .card {
+      background: var(--panel-2);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: 52px 44px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      animation: fadeUp 0.5s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(45,106,79,0.2);
+      border: 1px solid rgba(45,106,79,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      font-size: 1.6rem;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .txn {
+      margin-top: 24px;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.04em;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 13px 32px;
+      background: var(--gold);
+      color: #0f0e0d;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">✓</div>
+    <h1>Payment confirmed</h1>
+    <p>Thank you! Your payment was processed successfully.</p>
+    <p>You'll receive a confirmation email shortly with your access details.</p>
+    <a href="/" class="btn">Back to home</a>
+    <p class="txn" id="txn-id"></p>
+  </div>
+  <script>
+    // Display transaction ID from URL params if present
+    const params = new URLSearchParams(window.location.search);
+    const txnId = params.get("transaction_id");
+    if (txnId) {
+      document.getElementById("txn-id").textContent = "Transaction ID: " + txnId;
+    }
+  </script>
+</body>
+</html>
